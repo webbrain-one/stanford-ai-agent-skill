@@ -34,4 +34,4 @@ graph LR
 
 Read 01 for the control loop and 03 for trustworthy feedback. Then choose 02 for runtime scaling, 04 for long-horizon execution, 05 for post-training, or 06 for research agents. Read 07 last because production authorization consumes metrics produced by the other modules.
 
-See the course [glossary](../course/GLOSSARY.en.md) and [verification record](../audit/verified.en.md).
+See the course [glossary](../course/GLOSSARY.en.md).

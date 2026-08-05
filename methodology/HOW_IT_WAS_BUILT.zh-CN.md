@@ -43,7 +43,7 @@ flowchart LR
 3. 引文是否逐字出现在所标 Part；
 4. 每个引文片段是否真的落在声明的时间窗里。
 
-公开仓库另有 `scripts/validate_release.py`，检查 README、课程、skill、测试和审计文件是否齐全，同时阻止 `.vtt`、`.srt`、`transcripts/` 或 `normalized/` 被误提交。
+公开仓库另有 `scripts/validate_release.py`，检查 README、课程、Skill、测试和双语文件是否齐全，同时阻止 `.vtt`、`.srt`、`transcripts/` 或 `normalized/` 被误提交。
 
 ```bash
 python scripts/validate_release.py

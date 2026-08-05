@@ -42,7 +42,7 @@
 
 安装后用 README 中的真实语法启动全新 `codex exec` 会话。第一次调用已经证明 Skill 可被 loader 读取，但将 `pass@16 高、best-of-16 下降` 的问题主路由到模块 03。入口随后补充强路由规则：出现 `pass@k`、`best-of-k`、候选数 N、sampling 或 latency budget 时，模块 02 为主路由；模块 03 只在需要设计或审计 verifier 时作为第二模块。
 
-修订后使用同一句 prompt 重新测试，结果记录在 [`audit/host-smoke-test.md`](../../audit/host-smoke-test.md)。
+修订后使用同一句 prompt 重新测试并通过。
 
 ## 最终结果
 
@@ -53,8 +53,8 @@
 | edge_case | 7 | 7 |
 | 合计 | 24 | 24 |
 
-盲测原始输出保存在 [`audit/blind/`](../../audit/blind/)。测试没有发现需要淘汰的模块；入口经过一次 A2/路由优先级回炉后达到发布门槛。
+测试没有发现需要淘汰的模块；入口经过一次 A2/路由优先级修订后达到发布门槛。
 
 ## 双语宿主复测
 
-双语更新后，中文问题加载 `skill/references/02-verification-constrained-inference-budget.md` 并用中文回答；同义英文问题加载 `skill/references/en/02-verification-constrained-inference-budget.md` 并用英文回答。结果见 [`audit/host-smoke-test.md`](../../audit/host-smoke-test.md)。
+双语更新后，中文问题加载 `skill/references/02-verification-constrained-inference-budget.md` 并用中文回答；同义英文问题加载 `skill/references/en/02-verification-constrained-inference-budget.md` 并用英文回答。两次测试均通过。

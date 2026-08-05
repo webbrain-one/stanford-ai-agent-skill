@@ -36,4 +36,4 @@ graph LR
 
 ## 共享词典
 
-课程术语见 [`course/GLOSSARY.zh-CN.md`](https://github.com/yusenthebot/stanford-ai-agent-skill/blob/main/course/GLOSSARY.zh-CN.md)。验证记录见 [`audit/verified.md`](https://github.com/yusenthebot/stanford-ai-agent-skill/blob/main/audit/verified.md)。
+课程术语见 [`course/GLOSSARY.zh-CN.md`](https://github.com/yusenthebot/stanford-ai-agent-skill/blob/main/course/GLOSSARY.zh-CN.md)。

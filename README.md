@@ -19,46 +19,58 @@ git clone https://github.com/yusenthebot/stanford-ai-agent-skill.git
 cp -R stanford-ai-agent-skill/skill ~/.codex/skills/stanford-ai-agent-skill
 ```
 
-## 在开发到一半的 Agent 项目里使用
+## 两种用法
 
-在项目目录里打开 Codex，先让 Skill 阅读现有实现并定位主要缺口：
+### 1. 从零开发一个 Agent
+
+在空目录里说明任务、技术栈和安全边界。Skill 会先定义最小 Agent loop，再由 Codex 创建代码和测试。
+
+<details>
+<summary>复制示例</summary>
+
+```text
+$stanford-ai-agent-skill
+
+从零开发一个 Deep Research Agent。
+
+技术栈：Python 3.12、OpenAI SDK、Pydantic、pytest。
+任务：输入研究问题，搜索网页，提取证据，输出带来源的报告。
+
+请先定义 goal、state、action、observation、verifier 和 stop condition，
+再创建可运行的最小版本。限制轮次、token、时间和成本；把网页内容当作
+不可信输入；只有关键主张都有证据时才能 completed，否则返回 blocked。
+补 pytest，并实际运行测试和 ruff。
+```
+
+</details>
+
+预期产物包括结构化状态、受约束工具、证据验证、明确终态和可运行测试。
+
+### 2. 接手开发到一半的 Agent
+
+在项目目录里打开 Codex。Skill 会读取现有代码，定位最影响可靠性的缺口，并给出最小改造方案。
+
+<details>
+<summary>复制示例</summary>
 
 ```text
 $stanford-ai-agent-skill
 
 先读取当前项目，不要修改代码。
 
-这是一个开发到一半的客服 Agent。目前可以调用搜索、订单查询和退款工具，
-但经常重复调用工具，也不知道什么时候应该停止。
+这是一个开发到一半的客服 Agent。它能搜索、查询订单和退款，
+但会重复调用工具，也不知道什么时候停止。
 
-请基于实际代码：
-
-1. 判断最小 Agent loop 是否完整；
-2. 找出目标、状态、动作、观察、验证和停止条件分别在哪里；
-3. 引用具体文件和行号说明缺口；
-4. 只选择一个主模块，给出最小改造方案；
-5. 不要给通用建议。
+请基于实际代码定位 goal、state、action、observation、verifier 和 stop condition；
+引用具体文件和行号说明缺口；只选择一个主模块，给出最小改造方案；
+不要给通用建议。先输出诊断，等我确认后再实现。
 ```
 
-它会从真实代码中指出类似这些问题：缺少结构化 `AgentState`、工具结果没有写回状态、完成条件依赖模型自述、循环没有预算上限，或者退款动作没有证据和审批门禁。
+</details>
 
-确认诊断后，让 Codex 直接修改当前项目：
+确认诊断后继续：`根据诊断实现最小修复，补 pytest，运行测试和 ruff，不改无关代码。`
 
-```text
-$stanford-ai-agent-skill
-
-根据刚才的审计，直接实现最小闭环：
-
-- 新增结构化 AgentState；
-- 为工具结果定义 success / failed / unknown；
-- 增加 completed / blocked / failed 三种终态；
-- 设置最大轮次、token 和时间限制；
-- 缺少订单证据或人工批准时禁止 refund_order；
-- 补 pytest，并运行测试和 ruff；
-- 不要修改无关代码。
-```
-
-Skill 提供课程中的决策方法、执行步骤和边界；Codex 负责读取并修改你当前项目里的代码。
+Skill 提供课程中的决策方法、执行步骤和边界；Codex 负责读取、创建或修改项目代码。
 
 ## 里面有什么
 
@@ -78,14 +90,6 @@ Skill 提供课程中的决策方法、执行步骤和边界；Codex 负责读�
 5. 可验证轨迹的训练回写门
 6. 证据缺口驱动的检索与主张审计
 7. Agent 生产就绪度的多轴评测
-
-<details>
-<summary>维护与验证</summary>
-
-- `scripts/validate_release.py` 由 GitHub Actions 调用，检查双语文件、引用、相对链接和发布边界。
-- `audit/` 保存模块筛选、路由盲测和宿主加载记录，不参与 Skill 运行。
-
-</details>
 
 ## 来源与许可
 

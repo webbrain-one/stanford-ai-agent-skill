@@ -31,10 +31,6 @@ REQUIRED_FILES = (
     "skill/tests/test-prompts.json",
     "skill/tests/test-results.md",
     "skill/tests/test-results.en.md",
-    "audit/verified.md",
-    "audit/verified.en.md",
-    "audit/rejected-summary.md",
-    "audit/rejected-summary.en.md",
 )
 
 MODULES = (
@@ -63,8 +59,6 @@ BILINGUAL_PAIRS = (
     ),
     ("skill/INDEX.md", "skill/INDEX.en.md"),
     ("skill/tests/test-results.md", "skill/tests/test-results.en.md"),
-    ("audit/verified.md", "audit/verified.en.md"),
-    ("audit/rejected-summary.md", "audit/rejected-summary.en.md"),
 )
 
 ROUTES = {

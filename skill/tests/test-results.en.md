@@ -30,7 +30,7 @@ For `confusion-05`, the expected route was corrected to module 04. The decision 
 
 The installed skill was invoked through fresh `codex exec` sessions. A Chinese pass@16/best-of-16 question loaded `skill/references/02-verification-constrained-inference-budget.md` and answered in Chinese. The equivalent English question loaded `skill/references/en/02-verification-constrained-inference-budget.md` and answered in English.
 
-See [`audit/host-smoke-test.md`](../../audit/host-smoke-test.md) for the recorded result. Raw blind-test outputs remain in [`audit/blind/`](../../audit/blind/).
+Both host-loading checks passed.
 
 ## Final table
 

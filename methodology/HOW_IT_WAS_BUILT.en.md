@@ -38,7 +38,7 @@ flowchart LR
 
 Build-side checks verify that all lectures are present, candidate records are complete, quotations occur in the attributed lecture, and quoted fragments fall inside their declared time windows.
 
-The public repository runs `scripts/validate_release.py` to check the README, course, skill, tests, audit files, bilingual pairs, and the exclusion of caption or private transcript directories.
+The public repository runs `scripts/validate_release.py` to check the README, course, skill, tests, bilingual pairs, and the exclusion of caption or private transcript directories.
 
 ```bash
 python scripts/validate_release.py
