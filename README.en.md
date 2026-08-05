@@ -19,11 +19,46 @@ git clone https://github.com/yusenthebot/stanford-ai-agent-skill.git
 cp -R stanford-ai-agent-skill/skill ~/.codex/skills/stanford-ai-agent-skill
 ```
 
-Example:
+## Use it in a half-built agent project
+
+Open Codex in the project directory. Start by asking the skill to inspect the existing implementation and locate the main gap:
 
 ```text
-$stanford-ai-agent-skill Our pass@16 is high, but best-of-16 gets worse. How should we allocate the inference budget?
+$stanford-ai-agent-skill
+
+Read the current project first. Do not modify code yet.
+
+This is a half-built customer-support agent. It can call search, order lookup,
+and refund tools, but it repeats tool calls and does not know when to stop.
+
+Using the actual code:
+
+1. Decide whether the minimum agent loop is complete.
+2. Locate the goal, state, actions, observations, verification, and stop conditions.
+3. Cite specific files and lines for every gap.
+4. Choose one primary module and propose the smallest useful change.
+5. Do not give generic advice.
 ```
+
+The result should identify concrete problems in the repository: a missing structured `AgentState`, tool results that never update state, completion based only on model self-report, an unbounded loop, or a refund action without evidence and approval gates.
+
+After reviewing the diagnosis, ask Codex to implement it in the current project:
+
+```text
+$stanford-ai-agent-skill
+
+Implement the minimum loop from the audit:
+
+- add a structured AgentState;
+- define success / failed / unknown tool results;
+- add completed / blocked / failed terminal states;
+- enforce iteration, token, and time limits;
+- block refund_order without order evidence and human approval;
+- add pytest coverage and run tests and ruff;
+- do not change unrelated code.
+```
+
+The skill supplies the course-derived decision method, execution steps, and boundaries. Codex reads and edits the code in your current project.
 
 ## What is included
 
@@ -34,15 +69,6 @@ $stanford-ai-agent-skill Our pass@16 is high, but best-of-16 gets worse. How sho
 - [Glossary](course/GLOSSARY.en.md): agent, pass@k, PRM, meta-verification, and other core concepts;
 - [Build methodology](methodology/HOW_IT_WAS_BUILT.en.md) and [evidence boundaries](methodology/EVIDENCE_AND_LIMITS.en.md).
 
-```text
-stanford-ai-agent-skill/
-├── course/       # Bilingual course digest, guide, and glossary
-├── skill/        # One entry point, bilingual references, routing tests
-├── methodology/  # Build method and evidence boundaries
-├── audit/        # Accepted and rejected module records
-└── assets/       # Original cover art
-```
-
 ## Seven internal modules
 
 1. Minimum agent loop with verifiable stopping
@@ -52,6 +78,14 @@ stanford-ai-agent-skill/
 5. A training gate for verified trajectories
 6. Evidence-gap-driven research and claim auditing
 7. Multi-axis production-readiness evaluation
+
+<details>
+<summary>Maintenance and validation</summary>
+
+- `scripts/validate_release.py` runs in GitHub Actions and checks bilingual files, citations, relative links, and release boundaries.
+- `audit/` stores module-selection records, blind routing tests, and host-loading checks. It is not part of skill runtime.
+
+</details>
 
 ## Sources and license
 

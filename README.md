@@ -19,11 +19,46 @@ git clone https://github.com/yusenthebot/stanford-ai-agent-skill.git
 cp -R stanford-ai-agent-skill/skill ~/.codex/skills/stanford-ai-agent-skill
 ```
 
-调用示例：
+## 在开发到一半的 Agent 项目里使用
+
+在项目目录里打开 Codex，先让 Skill 阅读现有实现并定位主要缺口：
 
 ```text
-$stanford-ai-agent-skill 我们的 pass@16 很高，但 best-of-16 反而变差。推理预算应该怎么分？
+$stanford-ai-agent-skill
+
+先读取当前项目，不要修改代码。
+
+这是一个开发到一半的客服 Agent。目前可以调用搜索、订单查询和退款工具，
+但经常重复调用工具，也不知道什么时候应该停止。
+
+请基于实际代码：
+
+1. 判断最小 Agent loop 是否完整；
+2. 找出目标、状态、动作、观察、验证和停止条件分别在哪里；
+3. 引用具体文件和行号说明缺口；
+4. 只选择一个主模块，给出最小改造方案；
+5. 不要给通用建议。
 ```
+
+它会从真实代码中指出类似这些问题：缺少结构化 `AgentState`、工具结果没有写回状态、完成条件依赖模型自述、循环没有预算上限，或者退款动作没有证据和审批门禁。
+
+确认诊断后，让 Codex 直接修改当前项目：
+
+```text
+$stanford-ai-agent-skill
+
+根据刚才的审计，直接实现最小闭环：
+
+- 新增结构化 AgentState；
+- 为工具结果定义 success / failed / unknown；
+- 增加 completed / blocked / failed 三种终态；
+- 设置最大轮次、token 和时间限制；
+- 缺少订单证据或人工批准时禁止 refund_order；
+- 补 pytest，并运行测试和 ruff；
+- 不要修改无关代码。
+```
+
+Skill 提供课程中的决策方法、执行步骤和边界；Codex 负责读取并修改你当前项目里的代码。
 
 ## 里面有什么
 
@@ -34,15 +69,6 @@ $stanford-ai-agent-skill 我们的 pass@16 很高，但 best-of-16 反而变差�
 - [术语表](course/GLOSSARY.zh-CN.md)：Agent、pass@k、PRM、meta-verification 等核心概念；
 - [构建方法](methodology/HOW_IT_WAS_BUILT.zh-CN.md)与[证据边界](methodology/EVIDENCE_AND_LIMITS.zh-CN.md)。
 
-```text
-stanford-ai-agent-skill/
-├── course/       # 中英双语课程、导读、术语
-├── skill/        # 单一入口、双语 reference、路由测试
-├── methodology/  # 构建方法与证据边界
-├── audit/        # 通过与淘汰记录
-└── assets/       # 原创封面
-```
-
 ## 七个内部模块
 
 1. 可验证停止的 Agent 最小闭环
@@ -52,6 +78,14 @@ stanford-ai-agent-skill/
 5. 可验证轨迹的训练回写门
 6. 证据缺口驱动的检索与主张审计
 7. Agent 生产就绪度的多轴评测
+
+<details>
+<summary>维护与验证</summary>
+
+- `scripts/validate_release.py` 由 GitHub Actions 调用，检查双语文件、引用、相对链接和发布边界。
+- `audit/` 保存模块筛选、路由盲测和宿主加载记录，不参与 Skill 运行。
+
+</details>
 
 ## 来源与许可
 
