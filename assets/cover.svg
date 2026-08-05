@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Stanford AI Agent Skill cover</title>
+  <desc id="desc">An original diagram showing a four-stage self-improving agent loop: search, verify, act, and learn.</desc>
+  <rect width="1600" height="900" fill="#F4EFE6"/>
+  <rect x="54" y="54" width="1492" height="792" rx="28" fill="#FFFDF8" stroke="#2B2725" stroke-width="3"/>
+  <text x="112" y="165" fill="#2B2725" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="28" letter-spacing="4">UNOFFICIAL COURSE DISTILLATION</text>
+  <text x="108" y="275" fill="#8C1515" font-family="Inter, Helvetica, Arial, sans-serif" font-size="92" font-weight="700">Stanford AI Agent Skill</text>
+  <text x="112" y="340" fill="#514B47" font-family="Inter, Helvetica, Arial, sans-serif" font-size="34">课程精华、决策模块与可执行 agent playbook</text>
+
+  <path d="M 350 590 C 350 455, 505 420, 620 475" fill="none" stroke="#8C1515" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 648 492 L 605 451 L 596 511 Z" fill="#8C1515"/>
+  <path d="M 655 475 C 810 390, 975 455, 1000 565" fill="none" stroke="#D9A441" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 1004 594 L 1024 538 L 963 552 Z" fill="#D9A441"/>
+  <path d="M 1000 610 C 940 740, 760 755, 665 665" fill="none" stroke="#2B2725" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 641 641 L 673 692 L 701 638 Z" fill="#2B2725"/>
+  <path d="M 625 665 C 500 735, 365 685, 350 620" fill="none" stroke="#6C8075" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 347 592 L 325 648 L 386 636 Z" fill="#6C8075"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="28" font-weight="600" text-anchor="middle">
+    <rect x="235" y="515" width="220" height="108" rx="18" fill="#FFFDF8" stroke="#8C1515" stroke-width="3"/>
+    <text x="345" y="580" fill="#8C1515">01 SEARCH</text>
+    <rect x="590" y="405" width="220" height="108" rx="18" fill="#FFFDF8" stroke="#D9A441" stroke-width="3"/>
+    <text x="700" y="470" fill="#8A6518">02 VERIFY</text>
+    <rect x="940" y="515" width="220" height="108" rx="18" fill="#FFFDF8" stroke="#2B2725" stroke-width="3"/>
+    <text x="1050" y="580" fill="#2B2725">03 ACT</text>
+    <rect x="590" y="635" width="220" height="108" rx="18" fill="#FFFDF8" stroke="#6C8075" stroke-width="3"/>
+    <text x="700" y="700" fill="#52665C">04 LEARN</text>
+  </g>
+
+  <line x1="1220" y1="425" x2="1220" y2="730" stroke="#D8D0C4" stroke-width="2"/>
+  <g font-family="Inter, Helvetica, Arial, sans-serif" fill="#514B47">
+    <text x="1270" y="485" font-size="25">9 lectures</text>
+    <text x="1270" y="535" font-size="25">93,684 caption words</text>
+    <text x="1270" y="585" font-size="25">one collection skill</text>
+    <text x="1270" y="635" font-size="25">source timestamps</text>
+    <text x="1270" y="685" font-size="25">trigger tests</text>
+  </g>
+</svg>

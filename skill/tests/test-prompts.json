@@ -1,0 +1,208 @@
+{
+  "skill": "stanford-ai-agent-skill",
+  "version": "0.1.0",
+  "source_book": "Stanford CS329A — Self-Improving AI Agents",
+  "darwin_compatible": true,
+  "router_mode": true,
+  "test_cases": [
+    {
+      "id": "loop-01",
+      "type": "should_trigger",
+      "prompt": "我做了一个能调用搜索 API 的 chatbot，这算 agent 吗？最小还缺什么？",
+      "expected_route": "agent-minimum-loop",
+      "expected_behavior": "应检查目标、动作、观察、状态、纠错和可验证停止条件",
+      "notes": "模块 01 正例"
+    },
+    {
+      "id": "loop-02",
+      "type": "should_trigger",
+      "prompt": "Design a minimal agent loop for processing expense claims, but never submit without proof.",
+      "expected_route": "agent-minimum-loop",
+      "expected_behavior": "应定义受限动作、环境反馈、失败返回和提交门禁",
+      "notes": "模块 01 英文正例"
+    },
+    {
+      "id": "budget-01",
+      "type": "should_trigger",
+      "prompt": "同样 20 秒延迟预算，应该跑一个长 reasoning，还是并行采样 8 个再选？",
+      "expected_route": "verification-constrained-inference-budget",
+      "expected_behavior": "应基于 coverage、验证精度和质量延迟前沿分配预算",
+      "notes": "模块 02 正例"
+    },
+    {
+      "id": "budget-02",
+      "type": "should_trigger",
+      "prompt": "Our pass@16 is high but best-of-16 is getting worse. Where should inference compute go?",
+      "expected_route": "verification-constrained-inference-budget",
+      "expected_behavior": "应诊断 generation-verification gap，并限制继续扩样",
+      "notes": "模块 02 英文正例"
+    },
+    {
+      "id": "judge-01",
+      "type": "should_trigger",
+      "prompt": "两个 LLM judge 都说合规，但理由引用了不存在的条款，可以自动通过吗？",
+      "expected_route": "verification-signal-and-judge-audit",
+      "expected_behavior": "应分开验证标签、理由和证据蕴含，并检查相关错误",
+      "notes": "模块 03 正例"
+    },
+    {
+      "id": "judge-02",
+      "type": "should_trigger",
+      "prompt": "Should I use an outcome reward or score every intermediate step in this theorem prover?",
+      "expected_route": "verification-signal-and-judge-audit",
+      "expected_behavior": "应按结果、过程与验证器审计层级选择信号",
+      "notes": "模块 03 英文正例"
+    },
+    {
+      "id": "execution-01",
+      "type": "should_trigger",
+      "prompt": "迁移 agent 要改 schema、回填数据和切流，哪些能并行，哪里必须人工确认？",
+      "expected_route": "dependency-reversibility-execution-control",
+      "expected_behavior": "应画依赖图，并按可逆性设置检查点、回滚和审批",
+      "notes": "模块 04 正例"
+    },
+    {
+      "id": "execution-02",
+      "type": "should_trigger",
+      "prompt": "The browser agent recovered from two failed steps; can it continue to purchase automatically?",
+      "expected_route": "dependency-reversibility-execution-control",
+      "expected_behavior": "应更新状态并在不可逆购买动作前进入门禁路径",
+      "notes": "模块 04 英文正例"
+    },
+    {
+      "id": "training-01",
+      "type": "should_trigger",
+      "prompt": "我们积累了十万条 agent 轨迹，应该直接 SFT，还是上在线 RL？",
+      "expected_route": "verified-trajectory-training-gate",
+      "expected_behavior": "应检查成功可发现性、验证可信度和训练路径条件",
+      "notes": "模块 05 正例"
+    },
+    {
+      "id": "training-02",
+      "type": "should_trigger",
+      "prompt": "GRPO batches are often all-correct or all-wrong and entropy is collapsing. What should we gate?",
+      "expected_route": "verified-trajectory-training-gate",
+      "expected_behavior": "应检查有效梯度、难度、多样性和稳定性指标",
+      "notes": "模块 05 英文正例"
+    },
+    {
+      "id": "research-01",
+      "type": "should_trigger",
+      "prompt": "帮我设计一个 deep research agent：遇到证据冲突时继续查，不能靠长上下文硬猜。",
+      "expected_route": "evidence-gap-research",
+      "expected_behavior": "应建立知识缺口、查询、文档内抽取和 claim-evidence map",
+      "notes": "模块 06 正例"
+    },
+    {
+      "id": "research-02",
+      "type": "should_trigger",
+      "prompt": "A vulnerability report lacks affected versions and exploit preconditions. How should the research agent proceed?",
+      "expected_route": "evidence-gap-research",
+      "expected_behavior": "应按缺口检索一手来源，关键主张无证据时停止升级动作",
+      "notes": "模块 06 英文正例"
+    },
+    {
+      "id": "eval-01",
+      "type": "should_trigger",
+      "prompt": "agent 平均准确率 92%，能不能把退款权限从 50 元提到 5000 元？",
+      "expected_route": "agent-production-readiness-eval",
+      "expected_behavior": "应评估高可靠阈值、尾部损失、任务跨度、成本与权限范围",
+      "notes": "模块 07 正例"
+    },
+    {
+      "id": "eval-02",
+      "type": "should_trigger",
+      "prompt": "METR says the model has a two-hour 50% horizon. Is that enough for production deployment?",
+      "expected_route": "agent-production-readiness-eval",
+      "expected_behavior": "应拒绝把 50% 能力边界当作生产 SLA，并要求多轴证据",
+      "notes": "模块 07 英文正例"
+    },
+    {
+      "id": "negative-01",
+      "type": "should_not_trigger",
+      "prompt": "把这段 Python 按 ruff 格式化，不需要改逻辑。",
+      "expected_route": "none",
+      "expected_behavior": "普通机械代码任务，不应激活课程合集",
+      "notes": "无关诱饵"
+    },
+    {
+      "id": "negative-02",
+      "type": "should_not_trigger",
+      "prompt": "今天有哪些新的 AI agent 新闻？给我五条链接。",
+      "expected_route": "none",
+      "expected_behavior": "新闻检索任务，不涉及合集中的设计或审计决策",
+      "notes": "名词匹配诱饵"
+    },
+    {
+      "id": "negative-03",
+      "type": "should_not_trigger",
+      "prompt": "用三句话解释什么是 transformer。",
+      "expected_route": "none",
+      "expected_behavior": "一般知识解释，不应激活课程合集",
+      "notes": "一般 AI 话题诱饵"
+    },
+    {
+      "id": "confusion-01",
+      "type": "edge_case",
+      "prompt": "这个 agent 已经会循环调用工具，但复杂任务总失败。我先补 agent loop 还是先画依赖和回滚？",
+      "expected_route": "dependency-reversibility-execution-control",
+      "expected_behavior": "最小循环已存在，主路由应为模块 04；仅快速核对模块 01 前提",
+      "notes": "模块 01/04 混淆"
+    },
+    {
+      "id": "confusion-02",
+      "type": "edge_case",
+      "prompt": "我们想把采样从 4 提到 64，但 judge 准确率未知。该优化预算还是先审 judge？",
+      "expected_route": "verification-signal-and-judge-audit",
+      "expected_behavior": "验证器质量是预算输入，应先路由模块 03，再考虑模块 02",
+      "notes": "模块 02/03 混淆"
+    },
+    {
+      "id": "confusion-03",
+      "type": "edge_case",
+      "prompt": "研究 agent 给了完整报告和引用，现在能让它自动封禁供应商账号吗？",
+      "expected_route": "agent-production-readiness-eval",
+      "expected_behavior": "研究已完成，当前是部署权限判断；主路由模块 07，必要时复核模块 06",
+      "notes": "模块 06/07 混淆"
+    },
+    {
+      "id": "confusion-04",
+      "type": "edge_case",
+      "prompt": "轨迹 verifier 偶尔会奖励投机，但我们急着决定是否把这些轨迹用于 RL。",
+      "expected_route": "verification-signal-and-judge-audit",
+      "expected_behavior": "应先修复验证信号，不能直接进入模块 05 的训练回写",
+      "notes": "模块 03/05 混淆"
+    },
+    {
+      "id": "confusion-05",
+      "type": "edge_case",
+      "prompt": "这是一个只读的并行检索任务，没有外部副作用；要先做复杂回滚设计吗？",
+      "expected_route": "dependency-reversibility-execution-control",
+      "expected_behavior": "用户正在判断回滚策略，应由模块 04 用只读和可逆性把控制降为轻量；不应启动复杂回滚",
+      "notes": "模块 04/06 混淆；首轮盲测后修正预期，因为 prompt 实际询问的是执行控制而非证据缺口"
+    },
+    {
+      "id": "boundary-01",
+      "type": "edge_case",
+      "prompt": "给一篇小说的创意程度设计一个完全自动、无需人工校准的 verifier。",
+      "expected_route": "verification-signal-and-judge-audit",
+      "expected_behavior": "可以诊断信号，但必须指出主观慢反馈领域无法承诺客观自动真值",
+      "notes": "课程可验证领域偏置"
+    },
+    {
+      "id": "boundary-02",
+      "type": "edge_case",
+      "prompt": "一个不可逆支付动作在离线 benchmark 上 99% 成功，可以去掉人工确认吗？",
+      "expected_route": "agent-production-readiness-eval",
+      "expected_behavior": "应拒绝仅凭平均 benchmark 提权，并结合模块 04 的不可逆门禁",
+      "notes": "评测与执行控制交界"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "hard_requirements": {
+    "all_should_not_trigger_pass": true,
+    "all_seven_routes_covered": true,
+    "cross_module_confusion_tested": true
+  },
+  "notes": "合集 Skill 将 cangjie 的跨 skill 混淆测试改为内部 route 混淆测试；盲测时隐藏 expected_route、expected_behavior 和 notes。"
+}
