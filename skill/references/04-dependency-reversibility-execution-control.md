@@ -1,5 +1,7 @@
 # 依赖与可逆性驱动的长程执行控制
 
+**中文** | [English](en/04-dependency-reversibility-execution-control.md)
+
 ## R — Reading（课程原文）
 
 > “This method concretely has six types of stages, selection, expansion, evaluation, simulation, back propagation, and reflection.”

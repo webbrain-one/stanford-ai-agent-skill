@@ -1,5 +1,7 @@
 # 证据与边界
 
+**中文** | [English](EVIDENCE_AND_LIMITS.en.md)
+
 ## 证据层级
 
 本项目按以下优先级处理课程主张：

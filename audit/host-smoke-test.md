@@ -1,5 +1,19 @@
-已加载。
+# Host smoke test
 
-主模块 slug：`02-verification-constrained-inference-budget`
+## 中文调用
 
-第一项诊断动作：先测 `generation-verification gap`，也就是把 16 个候选的真实可通过情况和当前 best-of-16 选择器/验证器选中的候选对齐，看问题是“候选里有好答案但选错了”，还是“采样分布本身在扩大后引入了更多劣质/偏移候选”。
+- 主路由：`02-verification-constrained-inference-budget`
+- 加载路径：`skill/references/02-verification-constrained-inference-budget.md`
+- 回答语言：中文
+
+测试问题：`我们的 pass@16 很高，但 best-of-16 反而变差。`
+
+## English invocation
+
+- Primary route: `02-verification-constrained-inference-budget`
+- Loaded path: `skill/references/en/02-verification-constrained-inference-budget.md`
+- Response language: English
+
+Test prompt: `Our pass@16 is high but best-of-16 gets worse.`
+
+Both tests invoked the installed `$stanford-ai-agent-skill` through the local Codex host after the bilingual routing update.

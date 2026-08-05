@@ -1,5 +1,7 @@
 # 01 · 可验证停止的 Agent 最小闭环
 
+**中文** | [English](en/01-agent-minimum-loop.md)
+
 > 路由问题：这个系统是否形成了 agent？它的最小闭环缺了什么？
 >
 > 证据候选：core `f01`, `p02`；support `f02`, `f11`, `f12`, `f13`, `p01`, `p03`, `p13`, `p15`, `p21`；cases `c02`, `c11`, `c12`；boundaries `ce02`, `ce12`, `ce13`, `ce14`, `ce15`；terms `g01`, `g02`, `g10`, `g11`。

@@ -1,5 +1,7 @@
 # 06 · 证据缺口驱动的检索与主张审计
 
+**中文** | [English](en/06-evidence-gap-research.md)
+
 - 模块 ID：`evidence-gap-research`
 - 核心候选：`f23`, `p32`
 - 支撑候选：`f26`, `p28`, `p29`

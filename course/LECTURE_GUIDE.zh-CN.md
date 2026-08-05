@@ -1,5 +1,7 @@
 # Stanford CS329A 九讲导读
 
+**中文** | [English](LECTURE_GUIDE.en.md)
+
 课程：**Self-Improving AI Agents**，Stanford Autumn 2025。视频由 Stanford Online 于 2026-08-03 发布。下面不是逐字稿，而是带原始入口的学习路线。
 
 ## Part 1 · Course Overview

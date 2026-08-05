@@ -30,7 +30,7 @@
   <line x1="1220" y1="425" x2="1220" y2="730" stroke="#D8D0C4" stroke-width="2"/>
   <g font-family="Inter, Helvetica, Arial, sans-serif" fill="#514B47">
     <text x="1270" y="485" font-size="25">9 lectures</text>
-    <text x="1270" y="535" font-size="25">93,684 caption words</text>
+    <text x="1270" y="535" font-size="25">7 decision modules</text>
     <text x="1270" y="585" font-size="25">one collection skill</text>
     <text x="1270" y="635" font-size="25">source timestamps</text>
     <text x="1270" y="685" font-size="25">trigger tests</text>

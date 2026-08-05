@@ -1,5 +1,7 @@
 # 02 · 验证约束下的测试时预算分配
 
+**中文** | [English](en/02-verification-constrained-inference-budget.md)
+
 > 路由问题：固定延迟、token 或成本下，推理预算应花在并行采样、顺序修订、验证还是融合上？
 >
 > 证据候选：core `f04`, `p09`；support `f03`, `f05`, `f06`, `p04`, `p05`, `p07`, `p08`；cases `c01`, `c04`, `c05`, `c06`, `c20`, `c21`；boundaries `ce04`, `ce05`, `ce06`, `ce07`, `ce08`, `ce26`；terms `g04`, `g05`, `g06`。

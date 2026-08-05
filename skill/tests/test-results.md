@@ -1,5 +1,7 @@
 # Router 压力测试结果
 
+**中文** | [English](test-results.en.md)
+
 - Skill：`stanford-ai-agent-skill`
 - 版本：`0.1.0`
 - 测试日期：2026-08-05
@@ -52,3 +54,7 @@
 | 合计 | 24 | 24 |
 
 盲测原始输出保存在 [`audit/blind/`](../../audit/blind/)。测试没有发现需要淘汰的模块；入口经过一次 A2/路由优先级回炉后达到发布门槛。
+
+## 双语宿主复测
+
+双语更新后，中文问题加载 `skill/references/02-verification-constrained-inference-budget.md` 并用中文回答；同义英文问题加载 `skill/references/en/02-verification-constrained-inference-budget.md` 并用英文回答。结果见 [`audit/host-smoke-test.md`](../../audit/host-smoke-test.md)。

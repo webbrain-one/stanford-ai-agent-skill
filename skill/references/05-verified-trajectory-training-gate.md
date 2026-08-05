@@ -1,5 +1,7 @@
 # 可验证轨迹的训练回写门
 
+**中文** | [English](en/05-verified-trajectory-training-gate.md)
+
 ## R — Reading（课程原文）
 
 > “If you take what the model output filter after applying this test time scaling and then use that to fine-tune further, that's roughly what train time scaling is.”

@@ -1,5 +1,7 @@
 # 07 · Agent 生产就绪度的多轴评测
 
+**中文** | [English](en/07-agent-production-readiness-eval.md)
+
 - 模块 ID：`agent-production-readiness-eval`
 - 核心候选：`f24`, `p31`
 - 支撑候选：`f25`, `p30`, `p33`

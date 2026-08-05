@@ -1,5 +1,7 @@
 # 验证信号分层与 Judge 审计
 
+**中文** | [English](en/03-verification-signal-and-judge-audit.md)
+
 ## R — Reading（课程原文）
 
 > “It's about the correctness of the solution, of the entire solution, whereas the process one assigns a different reward per step of the optimization problem.”

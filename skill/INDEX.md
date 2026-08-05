@@ -1,5 +1,7 @@
 # Stanford AI Agent Skill · 模块索引
 
+**中文** | [English](INDEX.en.md)
+
 这个合集只有一个安装入口：[`SKILL.md`](./SKILL.md)。下面 7 个 reference 不单独注册，由入口根据当前决策按需加载。
 
 ## 模块

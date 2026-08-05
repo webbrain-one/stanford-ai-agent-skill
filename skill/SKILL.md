@@ -6,7 +6,16 @@ description: |
 
 # Stanford AI Agent Skill
 
-把 Stanford CS329A《Self-Improving AI Agents》的稳定方法，作为一个可选择性加载的合集使用。这个入口负责判断当前问题属于哪种决策，再读取对应 reference；不要把 7 个模块一次性全部塞入上下文。
+把 Stanford CS329A《Self-Improving AI Agents》的稳定方法，作为一个可选择性加载的双语合集使用。这个入口负责判断当前问题属于哪种决策，再读取对应 reference；不要把 7 个模块一次性全部塞入上下文。
+
+Use the stable methods from Stanford CS329A, *Self-Improving AI Agents*, as one selectively loaded bilingual collection. Identify the decision, then read the matching reference. Never load all seven modules by default.
+
+## 语言路由 / Language routing
+
+- 用户主要用中文提问时，读取 `references/` 下的中文模块并用中文回答。
+- When the user asks mainly in English, read the matching file under `references/en/` and answer in English.
+- If the prompt is mixed, follow the explicitly requested output language. Otherwise use the language of the decision question.
+- 术语、代码、命令、文件名、指标名和课程英文引文保持原样，不要为了翻译改写技术标识。
 
 ## 使用流程
 
@@ -15,6 +24,8 @@ description: |
 3. 读取对应 reference，并严格执行其中的 E（Execution）与 B（Boundary）。
 4. 输出决策、证据、风险、判停条件和下一步；引用课程依据时附官方视频与时间戳。
 5. 涉及部署权限、训练数据回写或不可逆外部动作时，不因 benchmark 提升自动放行。
+
+English equivalent: state the decision in one sentence; choose one primary module and at most one secondary module when genuinely needed; execute its `E` steps and respect its `B` boundaries; return the decision, evidence, risks, stop conditions, and next action; never use a benchmark gain alone to authorize deployment, training-data writeback, or irreversible external action.
 
 ## 路由表
 
@@ -27,6 +38,8 @@ description: |
 | 生成轨迹是否应该进入 SFT/RL？ | [`05-verified-trajectory-training-gate.md`](./references/05-verified-trajectory-training-gate.md) |
 | 缺失证据如何驱动检索、抽取、综合与引用？ | [`06-evidence-gap-research.md`](./references/06-evidence-gap-research.md) |
 | agent 是否达到某一部署范围或权限级别？ | [`07-agent-production-readiness-eval.md`](./references/07-agent-production-readiness-eval.md) |
+
+英文提问使用同名英文 reference，例如模块 02 读取 [`references/en/02-verification-constrained-inference-budget.md`](./references/en/02-verification-constrained-inference-budget.md)。English questions use the corresponding file under [`references/en/`](./references/en/01-agent-minimum-loop.md).
 
 ## 路由优先级
 
@@ -58,6 +71,8 @@ description: |
 继续 / 降级 / 补证据 / 人工审批 / 停止，并说明依据。
 ```
 
+For English prompts, use the same structure with the headings `Current decision`, `Route`, `Diagnosis`, `Execution`, and `Decision`.
+
 ## 全局边界
 
 - 课程证据集中在数学、代码、检索、定理证明等较易验证任务；慢反馈、价值冲突和社会互动不能直接类推。
@@ -70,4 +85,5 @@ description: |
 
 - [Stanford CS329A 课程主页](https://cs329a.stanford.edu/)
 - [九讲导读](https://github.com/yusenthebot/stanford-ai-agent-skill/blob/main/course/LECTURE_GUIDE.zh-CN.md)
+- [Nine-lecture guide](https://github.com/yusenthebot/stanford-ai-agent-skill/blob/main/course/LECTURE_GUIDE.en.md)
 - 本项目是非官方学习资料，不受 Stanford University 或课程讲者背书。
