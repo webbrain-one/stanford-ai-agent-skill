@@ -1,3 +1,5 @@
+
+
 # Stanford AI Agent Skill
 
 **中文** | [English](README.en.md)
@@ -18,6 +20,8 @@
 git clone https://github.com/yusenthebot/stanford-ai-agent-skill.git
 cp -R stanford-ai-agent-skill/skill ~/.codex/skills/stanford-ai-agent-skill
 ```
+
+安装完成后，在 Codex 输入 `$stanford-ai-agent-skill` 即可触发 Skill 路由。
 
 ## 两种用法
 
